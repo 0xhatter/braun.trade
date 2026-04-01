@@ -1,0 +1,181 @@
+.screw {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #d8d9da, #b6b7b8);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.4),
+    0 1px 3px rgba(255, 255, 255, 0.6),
+    0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.screw::before,
+.screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.screw::before {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.screw::after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.button {
+  position: relative;
+  border: 0;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  background: var(--braun-hardware-noise, var(--noise)), var(--braun-hardware-brushed, var(--brushed-linear));
+  background-blend-mode: overlay, normal;
+  box-shadow:
+    0 6px 12px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    0 2px 4px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.14);
+  transition: box-shadow 0.05s ease, transform 0.05s ease;
+}
+
+.button:hover {
+  box-shadow:
+    0 8px 16px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    0 3px 6px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.button:active,
+.activeState {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 4px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    inset 0 2px 5px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--braun-hardware-engraving, var(--engraving));
+  stroke-width: 1.5px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+}
+
+.redDot svg {
+  fill: var(--braun-hardware-red, #d8413a);
+  color: var(--braun-hardware-red, #d8413a);
+  stroke: none;
+}
+
+.fillOnly svg {
+  fill: var(--braun-hardware-engraving, var(--engraving));
+  stroke: none;
+}
+
+.activeState::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--braun-hardware-green, #6f9f56);
+}
+
+.assetLabel {
+  font-family: var(--braun-hardware-mono, "SF Mono", "Roboto Mono", Menlo, monospace);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--braun-hardware-muted, #6c7176);
+}
+
+.knobAssembly {
+  width: var(--braun-knob-assembly-size, 112px);
+  height: var(--braun-knob-assembly-size, 112px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #eff1f2 0%, #ccd2d7 100%);
+  box-shadow:
+    0 8px 20px var(--braun-hardware-shadow, rgba(15, 20, 25, 0.25)),
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.knobMoat {
+  width: var(--braun-knob-moat-size, 96px);
+  height: var(--braun-knob-moat-size, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--braun-knob-moat-bg, #c3c9ce);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.26),
+    inset 0 1px 3px rgba(0, 0, 0, 0.32),
+    0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.knob {
+  position: relative;
+  width: var(--braun-knob-size, 74px);
+  height: var(--braun-knob-size, 74px);
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+  background: var(--braun-hardware-noise, var(--noise)), var(--braun-hardware-turned, var(--turned-metal));
+  background-blend-mode: overlay, normal;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.22),
+    0 2px 5px rgba(0, 0, 0, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.88),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.knob:active {
+  transform: scale(0.98);
+}
+
+.knobIndicator {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 2px;
+  height: var(--braun-knob-indicator-height, 12px);
+  border-radius: 1px;
+  transform: translateX(-50%);
+  background: rgba(30, 25, 20, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.compact {
+  --braun-knob-assembly-size: 92px;
+  --braun-knob-moat-size: 82px;
+  --braun-knob-size: 74px;
+  --braun-knob-indicator-height: 10px;
+}
+
+.defaultSize {}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.DS_Store
+.playwright-mcp/
+
+tmp-*.png
+braun-trade-*.png
+execution-layer-live.png

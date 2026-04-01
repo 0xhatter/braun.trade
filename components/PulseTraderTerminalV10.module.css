@@ -1,0 +1,582 @@
+.page {
+  --panel-base: #e4e6e8;
+  --panel-darker: #c8cacc;
+  --highlight-strong: rgba(255, 255, 255, 0.9);
+  --highlight-soft: rgba(255, 255, 255, 0.5);
+  --shadow-soft: rgba(0, 0, 0, 0.15);
+  --shadow-mid: rgba(0, 0, 0, 0.3);
+  --shadow-hard: rgba(0, 0, 0, 0.6);
+  --accent-up: #00f0b5;
+  --accent-down: #ff4757;
+  --accent-led: #ff5500;
+  --screen-bezel: #111214;
+  --screen-bg: #0a0b0d;
+  --lcd-bg: #9aa297;
+  --font-mech: system-ui, -apple-system, sans-serif;
+  --font-data: "Courier New", Courier, monospace;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw 2vw 88px;
+  background: #2a2b2e;
+  background-image: radial-gradient(circle at 50% -20%, #3a3b3e 0%, #1a1b1e 100%);
+  font-family: var(--font-mech);
+}
+
+.deviceChassis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(1440px, 100%);
+  min-height: 880px;
+  padding: 36px;
+  border-radius: 28px;
+  background-color: var(--panel-base);
+  background-image: linear-gradient(170deg, #f0f2f4 0%, var(--panel-base) 40%, #d8dadc 100%);
+  box-shadow:
+    inset 0 4px 10px var(--highlight-strong),
+    inset 0 -4px 12px var(--shadow-soft),
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 0 1px #b0b4b8;
+}
+
+.deviceChassis::before {
+  content: "";
+  position: absolute;
+  top: 110px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--panel-darker);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1), 0 1px 0 var(--highlight-strong);
+}
+
+.headerDeck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+}
+
+.brandPlate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6a6f75;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 0 var(--highlight-strong);
+}
+
+.ledArray {
+  display: flex;
+  gap: 8px;
+}
+
+.statusLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #333;
+  box-shadow: inset 0 1px 2px var(--shadow-hard), 0 1px 0 var(--highlight-soft);
+}
+
+.ledOn {
+  background: var(--accent-up);
+  box-shadow: 0 0 10px var(--accent-up), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.ledWarn {
+  background: var(--accent-led);
+  box-shadow: 0 0 10px var(--accent-led), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.headerRight {
+  display: flex;
+  gap: 24px;
+}
+
+.mainWorkspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 36px;
+}
+
+.displayModule {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.screenBezel {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 40px;
+  border-radius: 16px;
+  background: var(--screen-bezel);
+  background-image: radial-gradient(circle at 50% 0%, #222 0%, var(--screen-bezel) 80%);
+  box-shadow:
+    inset 0 15px 30px rgba(0, 0, 0, 1),
+    inset 0 2px 5px rgba(0, 0, 0, 0.8),
+    0 2px 3px var(--highlight-strong),
+    0 -1px 2px var(--shadow-soft);
+}
+
+.crtCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--screen-bg);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+.lcdArray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  overflow: hidden;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--lcd-bg);
+  box-shadow:
+    inset 0 3px 8px var(--shadow-mid),
+    inset 0 1px 2px var(--shadow-hard),
+    0 2px 3px var(--highlight-strong);
+}
+
+.lcdArray::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 150%;
+  height: 100%;
+  transform: rotate(-3deg);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  pointer-events: none;
+}
+
+.lcdBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.alignEnd {
+  align-items: flex-end;
+}
+
+.lcdLabel {
+  color: #4a5247;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lcdValue {
+  color: #1a1f18;
+  font-family: var(--font-data);
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.lcdValueCompact {
+  color: #444;
+  font-size: 20px;
+}
+
+.controlDeck {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+}
+
+.panelSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.topPanelSection {
+  padding-top: 0;
+}
+
+.sectionTitle {
+  color: #6a6f75;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 0 var(--highlight-strong);
+}
+
+.panelDivider {
+  height: 2px;
+  margin: 4px 0;
+  border-radius: 1px;
+  background: var(--panel-darker);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1), 0 1px 0 var(--highlight-strong);
+}
+
+.mechTabs {
+  display: flex;
+  padding: 6px;
+  border-radius: 10px;
+  background: #d4d7da;
+  box-shadow: inset 0 2px 5px var(--shadow-soft), 0 1px 2px var(--highlight-strong);
+}
+
+.tabButton {
+  flex: 1;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: all 0.1s;
+}
+
+.tabButtonActive {
+  background: var(--panel-base);
+  color: #222;
+  box-shadow: 0 2px 5px var(--shadow-soft), inset 0 1px 2px var(--highlight-strong);
+}
+
+.knobCluster {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.knobWrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.knobCastShadow {
+  position: absolute;
+  top: 15px;
+  right: 0;
+  bottom: -20px;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  filter: blur(8px);
+}
+
+.mainKnob {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid #d0d3d8;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff 0%, #e6e8eb 40%, #a8acb2 100%);
+  box-shadow:
+    inset 0 2px 6px var(--highlight-strong),
+    inset 0 -2px 6px var(--shadow-mid),
+    0 4px 10px var(--shadow-soft);
+}
+
+.mainKnob::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #cfd3d8 0%, #f0f2f4 60%, #fff 100%);
+  box-shadow: inset 0 2px 6px var(--shadow-soft);
+}
+
+.knobSpinner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: grab;
+  transform-origin: center;
+}
+
+.knobSpinner:active {
+  cursor: grabbing;
+}
+
+.knobMark {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 6px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: #222;
+  box-shadow: inset 0 1px 2px var(--shadow-hard), 0 1px 1px var(--highlight-soft);
+}
+
+.digitalReadout {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 140px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: #08080a;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 1), 0 1px 1px var(--highlight-strong);
+}
+
+.readoutValue {
+  color: var(--accent-led);
+  font-family: var(--font-data);
+  font-size: 28px;
+  text-shadow: 0 0 12px rgba(255, 85, 0, 0.6);
+}
+
+.readoutUnit {
+  color: #666;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sliderModule {
+  position: relative;
+  padding: 20px 0 10px;
+}
+
+.sliderTrackContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+.sliderTrack {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: #1a1b1e;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1),
+    0 1px 1px var(--highlight-strong);
+}
+
+.sliderFill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  border-radius: 4px;
+  background: var(--accent-up);
+  box-shadow: 0 0 10px rgba(0, 240, 181, 0.5);
+  pointer-events: none;
+}
+
+.sliderThumb {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  border: 1px solid #b0b4b8;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fff 0%, #e6e8eb 50%, #c8cacc 100%);
+  box-shadow:
+    0 6px 12px var(--shadow-mid),
+    inset 0 2px 3px var(--highlight-strong),
+    inset 0 -2px 3px var(--shadow-soft);
+  cursor: grab;
+}
+
+.sliderThumb:active {
+  cursor: grabbing;
+}
+
+.sliderThumb::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #888;
+  box-shadow: 5px 0 0 #888, -5px 0 0 #888;
+}
+
+.sliderMarks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 10px;
+  color: #888;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.actionCluster {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.mechAction {
+  flex: 1;
+  height: 100px;
+  padding: 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #d8dadc;
+  box-shadow:
+    inset 0 3px 6px var(--shadow-soft),
+    inset 0 -2px 5px var(--highlight-soft),
+    0 1px 2px var(--highlight-strong);
+  cursor: pointer;
+  outline: none;
+}
+
+.buttonSurface {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f8f9fa 0%, #e4e6e8 100%);
+  box-shadow:
+    0 6px 10px var(--shadow-mid),
+    inset 0 2px 3px var(--highlight-strong),
+    inset 0 -1px 3px var(--shadow-soft);
+  color: #333;
+  font-family: var(--font-mech);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.mechAction:active .buttonSurface {
+  transform: translateY(6px);
+  box-shadow:
+    0 0 2px var(--shadow-soft),
+    inset 0 4px 8px var(--shadow-mid),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.actionLed {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #333;
+  box-shadow: inset 0 2px 4px var(--shadow-hard), 0 1px 1px var(--highlight-soft);
+  transition: all 0.2s;
+}
+
+.actionLedGreen {
+  background: #333;
+}
+
+.mechAction:hover .actionLedGreen {
+  background: var(--accent-up);
+  box-shadow: 0 0 15px var(--accent-up), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.mechAction:active .actionLedGreen {
+  background: #fff;
+  box-shadow: 0 0 20px #fff;
+}
+
+.actionLedRed {
+  background: #333;
+}
+
+.mechAction:hover .actionLedRed {
+  background: var(--accent-down);
+  box-shadow: 0 0 15px var(--accent-down), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.mechAction:active .actionLedRed {
+  background: #fff;
+  box-shadow: 0 0 20px #fff;
+}
+
+@media (max-width: 1180px) {
+  .page {
+    padding: 20px 20px 88px;
+  }
+
+  .deviceChassis {
+    min-height: auto;
+  }
+
+  .mainWorkspace {
+    flex-direction: column;
+  }
+
+  .controlDeck {
+    width: 100%;
+  }
+
+  .screenBezel {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 720px) {
+  .deviceChassis {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .deviceChassis::before {
+    top: 96px;
+  }
+
+  .headerDeck {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .lcdArray {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .knobCluster {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .actionCluster {
+    flex-direction: column;
+  }
+}
